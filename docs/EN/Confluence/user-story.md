@@ -4,19 +4,19 @@
 
 # Registration & Authentication
 
-## US-01 Customer Registration
+## US-01 Passenger Registration
 
 ### User Story
-As a customer,  
+As a passenger,  
 I want a simple registration process,  
 so that I can start using the taxi service quickly.
 
 ### Acceptance Criteria
-- Customer can open registration form
-- Customer can enter email and password
-- System validates entered data
-- Customer account is created successfully
-- Customer receives confirmation message
+- Passenger can open registration form
+- Passenger can enter name, phone number and password
+- System validates entered data (phone number must be unique)
+- Passenger account is created successfully
+- Passenger receives confirmation message
 
 ---
 
@@ -32,19 +32,19 @@ so that I can start working quickly.
 - Driver can enter vehicle information
 - System validates driver data
 - Driver account is created successfully
-- Driver can access driver dashboard
+- Driver account gets "pending review" status and cannot go online until administrator verification (BR-08)
 
 ---
 
 ## US-03 Login
 
 ### User Story
-As a customer,  
-I want to log in using email and password,  
+As a passenger,  
+I want to log in using my phone number and password,  
 so that I can request taxi rides.
 
 ### Acceptance Criteria
-- User can enter email and password
+- User can enter phone number and password
 - System validates credentials
 - User is redirected after successful login
 - Error message is shown for invalid credentials
@@ -73,16 +73,16 @@ so that I do not need to enter credentials every time.
 ## US-05 Quick Driver Search
 
 ### User Story
-As a customer,  
+As a passenger,  
 I want quick driver search,  
 so that I can reach my destination faster.
 
 ### Acceptance Criteria
-- Customer can enter pickup location
+- Passenger can enter pickup location
 - System searches nearby drivers
-- Available drivers are displayed
+- System automatically assigns the nearest available driver
 - Driver receives ride request
-- Customer sees estimated arrival time
+- Passenger sees estimated arrival time
 
 ---
 
@@ -95,25 +95,25 @@ so that I can get more orders efficiently.
 
 ### Acceptance Criteria
 - Driver receives nearby ride requests
-- System sorts rides by distance
+- Request is sent to the nearest available driver first
 - Driver can accept or reject request
-- Accepted ride becomes unavailable for others
-- Driver receives customer information
+- If the driver rejects, the request goes to the next nearest driver
+- Driver sees pickup point, distance, price and passenger rating
 
 ---
 
 ## US-07 Automatic Price Calculation
 
 ### User Story
-As a customer,  
+As a passenger,  
 I want the system to calculate ride price automatically,  
 so that I can estimate trip cost before ordering.
 
 ### Acceptance Criteria
 - System calculates ride price automatically
 - Price depends on trip distance
-- Additional fees are included
-- Customer sees estimated total price
+- Price depends on the tariff of the selected vehicle category
+- Passenger sees estimated total price
 - Price updates after route changes
 
 ---
@@ -121,15 +121,15 @@ so that I can estimate trip cost before ordering.
 ## US-08 Driver Rating Visibility
 
 ### User Story
-As a customer,  
+As a passenger,  
 I want to see driver ratings,  
-so that I can choose a comfortable and trusted driver.
+so that I know who is coming and can cancel if I do not trust the driver.
 
 ### Acceptance Criteria
-- Customer can view driver rating
+- Driver rating is shown with driver details after the driver accepts the order
 - Rating is displayed correctly
 - Rating contains average score
-- Customer can see reviews
+- Rating shows the average score and the number of completed rides
 - Only completed rides affect rating
 
 ---
@@ -139,15 +139,16 @@ so that I can choose a comfortable and trusted driver.
 ## US-09 Cancel Ride
 
 ### User Story
-As a customer,  
+As a passenger,  
 I want to cancel a ride quickly,  
 so that I do not waste time if plans change.
 
 ### Acceptance Criteria
-- Customer can cancel ride before pickup
+- Passenger can cancel ride before pickup
 - System updates ride status
 - Driver receives cancellation notification
-- Customer receives confirmation message
+- Passenger receives confirmation message
+- If card payment — the blocked amount is released
 - Cancelled ride is saved in history
 
 ---
@@ -157,14 +158,14 @@ so that I do not waste time if plans change.
 ## US-10 Rate Driver
 
 ### User Story
-As a customer,  
+As a passenger,  
 I want to rate the driver after the trip,  
 so that other users can see service quality.
 
 ### Acceptance Criteria
-- Customer can rate driver after trip
+- Passenger can rate driver after trip
 - Rating scale is from 1 to 5
-- Customer can leave comment
+- Passenger can leave comment
 - System saves rating
 - Driver rating updates automatically
 
@@ -174,11 +175,11 @@ so that other users can see service quality.
 
 ### User Story
 As a driver,  
-I want customers to rate me after rides,  
+I want passengers to rate me after rides,  
 so that I can maintain a good reputation.
 
 ### Acceptance Criteria
-- Driver receives customer ratings
+- Driver receives passenger ratings
 - Ratings affect overall score
 - Driver can see feedback history
 - System calculates average rating

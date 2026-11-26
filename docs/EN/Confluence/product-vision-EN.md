@@ -32,7 +32,7 @@ Everything is simple:
 
 ## Key Success Metric
 
-**Average driver waiting time ≤ 5 minutes.**
+**Average pickup time ≤ 5 minutes** (from order acceptance to driver arrival).
 
 This is the main indicator that the service works. If the driver arrives in under 5 minutes — the passenger comes back. If not — they switch to a competitor.
 
@@ -40,4 +40,4 @@ This is the main indicator that the service works. If the driver arrives in unde
 
 ## What Makes This Different
 
-The system is built for simplicity. The passenger completes the entire order flow in 4 steps: open app → enter address → select category → confirm. No registration required to see prices. No surprises after the ride.
+The system is built for simplicity. The passenger completes the entire order flow in 4 steps: open app → enter destination → select category and payment → confirm. No surprises after the ride.

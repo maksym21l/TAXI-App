@@ -14,9 +14,9 @@ The system has multiple vehicle categories (e.g. Economy, Comfort, Business). Ea
 
 ---
 
-### BR-03 — Card payment is charged after order confirmation
+### BR-03 — Card payment: amount is blocked at confirmation and charged after the ride
 
-If the passenger selected card payment, the funds are charged immediately after the passenger confirms the order. Cancellation after charging requires a separate refund procedure.
+If the passenger selected card payment, the estimated ride price is blocked on the card (pre-authorization) when the passenger confirms the order. The blocked amount is charged after the driver marks the ride as completed. If no driver is found or the ride is cancelled before pickup, the hold is released and no money is charged. If the passenger changes the route during the ride, the price is recalculated and the passenger is notified before the final charge.
 
 ---
 
@@ -28,7 +28,7 @@ If the passenger selected cash, the system records the transaction as "paid in c
 
 ### BR-05 — Driver cannot start a new ride while current ride is active
 
-A driver can have only one active order at a time. The system does not send new ride requests to a driver until the status of their current ride is changed to "completed".
+A driver can have only one active order at a time. The system does not send new ride requests to a driver until their current ride is completed or cancelled.
 
 ---
 
@@ -52,7 +52,7 @@ A driver who has not been verified by the administrator cannot switch to "online
 
 ### BR-09 — Passenger cancellation after driver acceptance is recorded in the system
 
-If the passenger cancels the ride after the driver has already accepted the order, the system records the cancellation and notifies the driver. Frequent cancellations by the passenger may affect their rating.
+If the passenger cancels the ride after the driver has already accepted the order, the system records the cancellation and notifies the driver. The number of cancellations is stored in the passenger profile and is visible to the administrator. Frequent cancellations (for example, 5 or more within 7 days) can be a reason for temporary blocking by the administrator (FR-27). Cancellations do not change the numeric rating (BR-10).
 
 ---
 

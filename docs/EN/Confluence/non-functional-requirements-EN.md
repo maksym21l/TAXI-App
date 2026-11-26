@@ -4,7 +4,7 @@
 
 ### NFR-01 — Performance
 
-**Requirement:** Driver search time after order confirmation must not exceed 2 seconds.
+**Requirement:** After the passenger confirms the order, the system must create the order and send the request to the first suitable driver within 2 seconds.
 
 **Why:** The passenger has just confirmed the order and is waiting for a system response. A delay of more than 2 seconds creates the impression that the system has frozen and reduces trust. Fast response is critical for the first impression of the service.
 
@@ -12,7 +12,7 @@
 
 ### NFR-02 — Availability
 
-**Requirement:** System uptime must be at least 99% per month. During peak hours (07:00–09:00 and 17:00–20:00) the system must be available 100%.
+**Requirement:** System uptime must be at least 99% per month. During peak hours (07:00–09:00 and 17:00–20:00) availability must be at least 99.9%, and planned maintenance is not allowed in these hours.
 
 **Why:** If the system is unavailable in the morning or evening, passengers cannot get to work or home. For a transportation service, peak hours are critical — a single outage during this time means the loss of hundreds of orders and significant reputational damage.
 
@@ -38,7 +38,7 @@
 
 **Requirement:** The passenger must be able to place an order in no more than 4 steps from opening the app to confirmation.
 
-**Why:** More steps means a higher chance of drop-off. 4 steps (open → enter address → select category → confirm) is the minimum required flow that cannot be reduced without losing functionality. Every extra screen increases the abandonment rate.
+**Why:** More steps means a higher chance of drop-off. 4 steps (open → enter destination, pickup is detected by GPS → select category and payment method on one screen → confirm) is the minimum required flow that cannot be reduced without losing functionality. Every extra screen increases the abandonment rate.
 
 ---
 

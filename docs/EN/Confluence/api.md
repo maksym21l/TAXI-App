@@ -36,11 +36,19 @@ If a token is missing or expired, the server returns `401 Unauthorized`.
 | POST | /rides/request | Create a new ride request | Yes |
 | GET | /rides/{id} | Get ride details by ID | Yes |
 | PATCH | /rides/{id}/cancel | Cancel an active ride | Yes |
+| PATCH | /rides/{id}/accept | Driver accepts the ride request | Yes |
+| PATCH | /rides/{id}/reject | Driver rejects the ride request | Yes |
+| PATCH | /rides/{id}/start | Driver starts the ride after pickup | Yes |
 | PATCH | /rides/{id}/complete | Mark ride as completed (driver only) | Yes |
-| GET | /drivers/nearby | Get list of nearby available drivers | Yes |
-| POST | /payments | Process payment for a ride | Yes |
+| GET | /drivers/nearby | Get nearby available drivers to show on the map (positions only, no choice of driver) | Yes |
+| PATCH | /drivers/me/status | Driver switches online / offline | Yes |
+| POST | /payments/{ride_id}/capture | Charge the blocked card amount after ride completion (system) | Yes |
 | POST | /ratings | Submit a rating after ride completion | Yes |
 | GET | /rides/history | Get ride history for current user | Yes |
+| PATCH | /admin/drivers/{id}/verification | Approve or reject a driver | Admin |
+| PUT | /admin/tariffs/{category} | Update tariff for a vehicle category | Admin |
+| PATCH | /admin/users/{id}/block | Block / unblock a user | Admin |
+| GET | /admin/reports | Report for a selected period | Admin |
 
 ---
 
@@ -117,7 +125,7 @@ Log in with phone number and password.
 
 ### POST /rides/request
 
-Create a new ride request. The system searches for a nearby available driver automatically.
+Create a new ride request. The system searches for a nearby available driver automatically. If card payment is selected, the estimated price is blocked on the card (BR-03).
 
 **Request body:**
 ```json
@@ -146,8 +154,9 @@ Create a new ride request. The system searches for a nearby available driver aut
 | Status | Reason |
 |--------|--------|
 | 400 | Invalid or unrecognized address |
-| 404 | No available drivers nearby |
-| 402 | Card payment declined |
+| 402 | Card pre-authorization declined |
+
+> If no driver is found, the ride status changes to `no_drivers` (see `GET /rides/{id}`) and the blocked amount is released.
 
 ---
 
@@ -178,9 +187,11 @@ Get the current status and details of a specific ride.
 |--------|---------|
 | `searching` | System is looking for a driver |
 | `accepted` | Driver accepted the order |
+| `arrived` | Driver is at the pickup point |
 | `in_progress` | Ride is active |
 | `completed` | Ride finished successfully |
 | `cancelled` | Ride was cancelled |
+| `no_drivers` | No driver found — blocked amount released |
 
 ---
 

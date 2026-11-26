@@ -24,7 +24,7 @@
 - Взаємна система рейтингів для контролю якості
 - Адмін-панель для керування платформою
 
-**Ключова метрика успіху:** середній час очікування водія ≤ 5 хвилин у межах міста.
+**Ключова метрика успіху:** середній час подачі авто (від прийняття замовлення до прибуття водія) ≤ 5 хвилин у межах міста.
 
 ---
 
@@ -65,17 +65,17 @@
 
 | Документ | Опис | Статус |
 |----------|------|--------|
-| [Product Vision](docs/UA/confluence/product-vision.md) | Мета системи та її цінність | ✅ Готово |
-| [Vision & Scope](docs/UA/confluence/vision-and-scope.md) | Що входить і не входить у MVP | ✅ Готово |
-| [Stakeholders](docs/UA/confluence/stakeholders.md) | Таблиця стейкхолдерів з інтересами та впливом | ✅ Готово |
-| [User Roles](docs/UA/confluence/user-roles.md) | Визначення ролей | ✅ Готово |
-| [Business Requirements](docs/UA/confluence/business-requirements.md) | Бізнес-цілі з вимірюваними показниками | ✅ Готово |
-| [Functional Requirements](docs/UA/confluence/functional-requirements.md) | 28 функціональних вимог (FR-01–FR-28) | ✅ Готово |
-| [Non-Functional Requirements](docs/UA/confluence/non-functional-requirements.md) | 6 NFR з числовими показниками та обґрунтуванням | ✅ Готово |
-| [Business Rules](docs/UA/confluence/business-rules.md) | 10 бізнес-правил (BR-01–BR-10) | ✅ Готово |
-| [Use Cases](docs/UA/confluence/use-cases.md) | 3 детальні use case з альтернативними та виключними потоками | ✅ Готово |
-| [User Stories](docs/UA/confluence/user-story.md) | 11 user stories з критеріями прийняття | ✅ Готово |
-| [API Documentation](docs/UA/confluence/api.md) | Огляд ключових API endpoints | ✅ Готово |
+| [Product Vision](docs/UA/Confluence/product-vision-UA.md) | Мета системи та її цінність | ✅ Готово |
+| [Vision & Scope](docs/UA/Confluence/vision-and-scope-UA.md) | Що входить і не входить у MVP | ✅ Готово |
+| [Stakeholders](docs/UA/Confluence/stakeholders-UA.md) | Таблиця стейкхолдерів з інтересами та впливом | ✅ Готово |
+| [User Roles](docs/UA/Confluence/user-roles-UA.md) | Визначення ролей | ✅ Готово |
+| [Business Requirements](docs/UA/Confluence/business-requirements-UA.md) | Бізнес-цілі з вимірюваними показниками | ✅ Готово |
+| [Functional Requirements](docs/UA/Confluence/functional-requirements-UA.md) | 28 функціональних вимог (FR-01–FR-28) | ✅ Готово |
+| [Non-Functional Requirements](docs/UA/Confluence/non-functional-requirements-UA.md) | 6 NFR з числовими показниками та обґрунтуванням | ✅ Готово |
+| [Business Rules](docs/UA/Confluence/business-rules-UA.md) | 10 бізнес-правил (BR-01–BR-10) | ✅ Готово |
+| [Use Cases](docs/UA/Confluence/use-cases-UA.md) | 3 детальні use case з альтернативними та виключними потоками | ✅ Готово |
+| [User Stories](docs/UA/Confluence/user-story.md) | 11 user stories з критеріями прийняття | ✅ Готово |
+| [API Documentation](docs/UA/Confluence/api-UA.md) | Огляд ключових API endpoints | ✅ Готово |
 
 ### Діаграми
 
@@ -83,11 +83,11 @@
 |----------|-----|------------|
 | Процес замовлення та оплати | Activity Diagram (UML) | Draw.io |
 | Актори та взаємодії системи | Use Case Diagram (UML) | Draw.io |
-| Бізнес-процес | BPMN 2.0 | Draw.io |
-| Підпроцес оплати | BPMN 2.0 | Draw.io |
+| Бізнес-процес | BPMN 2.0 | bpmn.io |
+| Підпроцес оплати | BPMN 2.0 | bpmn.io |
 | Модель даних | ERD | Draw.io |
 
-Файли діаграм знаходяться у `/docs/diagrams`.
+Файли діаграм знаходяться у [`docs/diagrams`](docs/diagrams).
 
 ---
 
@@ -100,7 +100,7 @@
 | Sprint Board | Колонки: До виконання → В роботі → На перевірці → В тестуванні → Готово |
 | Timeline | Планування спринтів з візуалізацією на рівні епіків |
 
-Скріншоти Jira знаходяться у `/jira`.
+Скріншоти Jira знаходяться у [`docs/screenshot-Jira`](docs/screenshot-Jira).
 
 ---
 
@@ -122,7 +122,7 @@
 Спочатку розглядалась єдина таблиця `User` з полем ролі. Вирішив зробити `Passenger` і `Driver` окремими таблицями, оскільки вони мають принципово різні атрибути (водії мають дані авто, номерний знак, статус верифікації) та різну поведінку в системі. Це уникає порожніх полів і зберігає схему чистою.
 
 **Виклик 2 — Момент списання коштів при оплаті карткою**  
-Оплата карткою могла списуватись при підтвердженні замовлення або після завершення поїздки. Вирішив списувати при підтвердженні (BR-03), щоб унеможливити поїздку без оплати, та задокументував окремий процес повернення коштів при скасуванні. Це відповідає підходу Uklon та Uber.
+Оплата карткою могла списуватись при підтвердженні замовлення або після завершення поїздки. Списання при підтвердженні захищає від неоплачених поїздок, але вимагає повернення коштів при кожному скасуванні і не працює, якщо підсумкова ціна змінилась. Списання лише після поїздки ризикує тим, що картку відхилять уже після поїздки. Рішення: при підтвердженні розрахункова вартість **блокується** на картці (pre-authorization), а **списується** після того, як водій завершує поїздку (BR-03). Якщо водія не знайдено або пасажир скасовує — блокування просто знімається, процедура повернення коштів не потрібна.
 
 **Виклик 3 — Захист цілісності рейтингів**  
 Щоб унеможливити маніпуляції, рейтинги дозволені лише після отримання поїздкою статусу "completed" (BR-07), а адміністратори не можуть редагувати числові значення рейтингів вручну (BR-10). Ці правила були сформульовані через аналіз можливих зловживань, а не взяті зі специфікації.
@@ -141,8 +141,8 @@
 
 - **Jira** — беклог, sprint board, епіки, user stories
 - **Confluence** — документування вимог (змодельовано в Markdown)
-- **Draw.io** — BPMN, UML Activity, Use Case, ERD діаграми
-- **BPMN 2.0** — моделювання бізнес-процесів
+- **Draw.io** — UML Activity, Use Case, ERD діаграми
+- **bpmn.io** — моделювання бізнес-процесів у BPMN 2.0
 - **PostgreSQL** — проєктування схеми бази даних (ERD)
 - **Markdown** — документація
 - **Git & GitHub** — контроль версій

@@ -6,7 +6,7 @@
 
 The goal of the system is to automate taxi ordering across multiple cities through a mobile application. Instead of phone calls and manual dispatching, passengers order a ride in a few taps, the system automatically matches the nearest available driver, calculates the price, and processes payment.
 
-The key success metric is **driver waiting time**. Fast arrival builds trust and brings passengers back. Target at launch: average waiting time no more than 5 minutes within the city.
+The key success metric is **pickup time** (from order acceptance to driver arrival). Fast arrival builds trust and brings passengers back. Target at launch: average waiting time no more than 5 minutes within the city.
 
 ---
 
@@ -32,7 +32,7 @@ The key success metric is **driver waiting time**. Fast arrival builds trust and
 | 4 | Search for nearest available driver | System |
 | 5 | Driver accepts or rejects ride request | Driver app |
 | 6 | Real-time ride tracking | Both apps |
-| 7 | Card payment (charged after ride confirmation) | System |
+| 7 | Card payment (amount blocked at confirmation, charged after ride completion) | System |
 | 8 | Cash payment (recorded after ride completion) | System |
 | 9 | Mutual rating — passenger rates driver, driver rates passenger | Both apps |
 | 10 | Ride history | Both apps |
@@ -47,7 +47,7 @@ The key success metric is **driver waiting time**. Fast arrival builds trust and
 | 1 | Scheduled rides in advance | Complex queue logic — planned for next version |
 | 2 | Corporate accounts | Separate business model — out of MVP scope |
 | 3 | Promo codes and discounts | Marketing module — planned for next version |
-| 4 | In-app chat between passenger and driver | Replaced by phone call through the app |
+| 4 | In-app chat between passenger and driver | Not critical for MVP — planned for next version |
 | 5 | Automatic driver document verification | Requires third-party integration — next version |
 
 ---

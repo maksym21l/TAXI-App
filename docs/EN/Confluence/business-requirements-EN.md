@@ -33,7 +33,7 @@ Build a mobile platform that automatically connects passengers with the nearest 
 
 | # | Objective | Measurement |
 |---|-----------|-------------|
-| 1 | Reduce driver waiting time | Average waiting time ≤ 5 minutes |
+| 1 | Reduce pickup time | Average time from order acceptance to driver arrival ≤ 5 minutes |
 | 2 | Provide transparent pricing | Passenger sees ride cost before confirming the order |
 | 3 | Enable online payment | 100% of card transactions processed through the system |
 | 4 | Ensure service quality control | Driver rating visible to passenger before the ride |

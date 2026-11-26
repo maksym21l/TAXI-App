@@ -20,7 +20,6 @@ Allow the passenger to create a ride order, get matched with a driver, complete 
 ## Preconditions
 
 - Passenger is registered and logged into the system
-- At least one active driver of the required category exists in the system
 - System is available
 
 ## Trigger
@@ -30,13 +29,13 @@ The passenger opens the app and wants to order a ride.
 ## Main Success Scenario
 
 1. Passenger opens the mobile app
-2. Passenger enters the destination address
+2. Passenger enters the destination address (pickup point is detected by GPS or entered manually)
 3. System validates the address and displays the route on the map
 4. System displays available vehicle categories with estimated prices
 5. Passenger selects a vehicle category
 6. Passenger selects a payment method (card or cash)
 7. Passenger confirms the order
-8. If card payment — system sends the transaction to the payment provider and charges funds
+8. If card payment — system sends a pre-authorization request to the payment provider and the estimated price is blocked on the card
 9. System searches for an available driver of the selected category
 10. System sends a request to the driver
 11. Driver accepts the order
@@ -47,7 +46,7 @@ The passenger opens the app and wants to order a ride.
 16. Driver delivers passenger to the destination
 17. Driver completes the ride in the app
 18. System displays the final ride cost
-19. If cash payment — passenger pays the driver, system records the payment
+19. Payment: card — system charges the blocked amount; cash — passenger pays the driver and the system records the payment
 20. System prompts passenger to rate the driver
 21. Passenger gives a rating from 1 to 5 stars and optionally leaves a comment
 22. Ride successfully completed
@@ -82,7 +81,8 @@ The passenger opens the app and wants to order a ride.
 1. System searches for drivers of the selected category
 2. No drivers are found
 3. Message is displayed: `No drivers nearby. Try again later or select a different category`
-4. Passenger can change category or close the app
+4. If card payment — the blocked amount is released
+5. Passenger can change category or close the app
 
 ### A3 — Driver Rejects Request
 
@@ -96,7 +96,7 @@ The passenger opens the app and wants to order a ride.
 1. Passenger taps "Cancel"
 2. System cancels the order
 3. Driver receives a cancellation notification
-4. If card payment — refund is initiated
+4. If card payment — the blocked amount is released
 5. Ride is saved with "cancelled" status
 
 ### A5 — Passenger Skips Driver Rating
@@ -120,7 +120,7 @@ The passenger opens the app and wants to order a ride.
 
 1. Driver cancels the accepted order
 2. System notifies the passenger
-3. If card payment — refund is initiated
+3. The blocked amount stays on hold while the system searches for another driver
 4. System searches for another driver
 5. Process returns to driver search step
 
@@ -268,7 +268,7 @@ Driver has completed registration. Administrator opens the driver verification l
 - Driver has access to app features
 
 ### Failure Postconditions
-- Driver status remains "rejected"
+- Driver status remains "pending review"
 - Driver cannot use the app
 
 ---

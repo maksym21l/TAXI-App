@@ -30,16 +30,16 @@ The system must display available vehicle categories (Economy, Comfort, Business
 The system must automatically calculate the ride cost based on route distance and the tariff of the selected category. The price is shown to the passenger before order confirmation.
 
 ### FR-08 — Order Confirmation
-After selecting a category and reviewing the price, the passenger confirms the order. The system begins searching for an available driver. If card payment is selected — funds are charged at this moment.
+After selecting a category and reviewing the price, the passenger confirms the order. The system begins searching for an available driver. If card payment is selected — the estimated price is blocked on the card at this moment (BR-03).
 
 ### FR-09 — Driver Search
-The system must automatically search for available drivers of the selected category within a radius from the pickup point. Requests are sent to drivers with "online" status and no active order. If no driver is found — the passenger receives a message suggesting to try again later or change the category.
+The system must automatically search for available drivers of the selected category within a radius from the pickup point. Requests are sent to drivers with "online" status and no active order. If no driver is found — the passenger receives a message suggesting to try again later or change the category, and the blocked amount (if any) is released.
 
 ### FR-10 — Real-Time Ride Tracking
 After the driver accepts the order, the system must display the driver's current location and estimated arrival time on the map for the passenger. During the ride, the passenger sees the vehicle's live position.
 
 ### FR-11 — Passenger Order Cancellation
-The passenger must be able to cancel the order before the driver arrives. The system records the cancellation, notifies the driver, and updates the ride status. For card payments, a refund procedure is initiated.
+The passenger must be able to cancel the order before the driver arrives. The system records the cancellation, notifies the driver, and updates the ride status. For card payments, the blocked amount is released.
 
 ---
 
@@ -55,7 +55,7 @@ The system must send the driver a ride request with details: pickup point, estim
 After accepting the order, the system must display the route to the pickup point, and after the ride starts — to the destination.
 
 ### FR-15 — Complete Ride
-The driver must be able to mark the ride as completed after delivering the passenger. After completion, the system displays the final price and triggers the payment process (cash — recorded as received, card — already charged).
+The driver must be able to mark the ride as completed after delivering the passenger. After completion, the system displays the final price and triggers the payment process (cash — recorded as received, card — the blocked amount is charged).
 
 ---
 
@@ -65,7 +65,7 @@ The driver must be able to mark the ride as completed after delivering the passe
 The passenger must be able to select a payment method when placing an order: card or cash.
 
 ### FR-17 — Card Payment Processing
-When card is selected, the system must send transaction data to the payment provider after the passenger confirms the order. If the transaction is declined, the system displays an error and offers to choose another payment method or retry.
+When card is selected, the system must send a pre-authorization (hold) request to the payment provider after the passenger confirms the order, and a capture (charge) request after the ride is completed. If the transaction is declined, the system displays an error and offers to choose another payment method or retry.
 
 ### FR-18 — Cash Payment Recording
 When cash is selected, the system must record the transaction as "paid in cash" after the driver marks the ride as completed.
@@ -81,7 +81,7 @@ After ride completion, the system must prompt the passenger to rate the driver o
 After ride completion, the system must allow the driver to rate the passenger on a scale of 1 to 5 stars. The rating is saved and affects the passenger's average score.
 
 ### FR-21 — Rating Display
-The driver's rating must be shown to the passenger on the order details screen before confirming the ride. The passenger's rating must be visible to the driver when receiving a ride request.
+The driver's rating must be shown to the passenger together with the driver details (name, car, license plate) as soon as the driver accepts the order, before pickup. If the passenger does not trust the driver, they can cancel before the driver arrives (FR-11). The passenger's rating must be visible to the driver when receiving a ride request.
 
 ---
 
